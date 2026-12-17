@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Burholme Fantasy Playoff Pool</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏈</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#/">2026 Burholme Fantasy Playoff Pool</a>
+      <nav class="nav">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
+        <a href="#/players" data-nav="players">Players</a>
+        <a href="#/picked" data-nav="picked">Most picked</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="demo-banner" hidden>Demo mode: last season's real playoff stats with made-up entries. Set API_URL in config.js to go live.</div>
+
+  <main class="wrap" id="app"><p class="muted pad">Loading…</p></main>
+
+  <footer class="wrap site-footer">
+    <span class="updated"></span>
+  </footer>
+
+  <!-- Rules shown on the home page. Edit freely; [data-deadline], [data-entries] and [data-pot] are filled in from the sheet. -->
+  <template id="rules">
+    <section class="card rules">
+      <p><strong>One entry per person — $20 Venmo @Larry-LoveIV or CashApp $LarryLoveIV.</strong>
+        Build one team to ride throughout the playoffs and get the highest cumulative score through the Super Bowl.</p>
+      <p><strong>Submissions must be in before kickoff of the first Wild Card playoff game: <span data-deadline></span>.</strong></p>
+      <p class="muted"><span data-entries></span> so far · pot <span data-pot></span></p>
+
+      <h2>Team building rules</h2>
+      <p>Fill the positions below using players from all the playoff teams — you can use no more than 2 players from the
+        same team. i.e. you can take Stafford and Nacua, but you can't have Stafford, Nacua, and Rams Defense/Special Teams.
+        Kickers and D/ST count toward the same team count. There's no multiplier flex spot.</p>
+
+      <h2>Positions</h2>
+      <p>2 QBs · 4 RBs · 4 WRs · 2 TEs · 2 Flex (RB, WR, or TE) · 1 Def/Special Teams · 1 Kicker</p>
+
+      <details>
+        <summary><h2>Scoring — no decimals</h2></summary>
+        <div class="scoring">
+          <div><h3>Passing</h3><ul><li>Touchdown = 6</li><li>Yards = 1 / 30 yards</li><li>2 Pt Conv. = 2</li><li>Interception = −2</li><li>Fumble = −2</li></ul></div>
+          <div><h3>Receiving</h3><ul><li>Touchdown = 6</li><li>Yards = 1 / 10 yards</li><li>2 Pt Conv. = 2</li><li>Reception = 1</li><li>Reach 100 yards = 3</li><li>Fumble = −2</li></ul></div>
+          <div><h3>Rushing</h3><ul><li>Touchdown = 6</li><li>Yards = 1 / 10 yards</li><li>2 Pt Conv. = 2</li><li>Reach 100 yards = 3</li><li>Fumble = −2</li></ul></div>
+          <div><h3>Kickers — no yardage bonus</h3><ul><li>FG = 3</li><li>XP = 1</li></ul></div>
+          <div><h3>Defense/ST</h3><ul><li>0 points allowed = 12</li><li>2–10 points allowed = 8</li><li>11–20 points allowed = 5</li><li>21–30 points allowed = 0</li><li>31+ points allowed = −5</li><li>Takeaways = 2</li><li>Touchdowns = 6</li></ul></div>
+        </div>
+      </details>
+
+      <p><strong>If you encounter any issues — missing players, players on the wrong team, you want to redo your submission,
+        payment issues — just text me: 267-334-6282</strong></p>
+    </section>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
